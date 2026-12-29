@@ -3,7 +3,7 @@
 Guide de poche pour *Black Myth: Wukong*, à installer comme une appli sur Android. Guide de fan, sans lien avec Game Science.
 
 - **Conseil** : où mettre la prochaine étincelle, pourquoi, et les suivantes selon le besoin du moment.
-- **Talents** : tout ce qui est appris, avec une fiche et un mode d'emploi pour chaque talent.
+- **Talents** : les arbres du jeu, dans la même disposition. Un rond ouvre la fiche du talent, son mode d'emploi et sa place à l'écran.
 - **Combat** : le rythme d'un combat, les mécaniques et les touches.
 - **Boss** : les boss du chapitre 1, leurs attaques, la tactique, et une case à cocher.
 - **Niveau** (bouton en haut de Conseil) : niveau du personnage, code de sauvegarde, remise à zéro.
@@ -37,4 +37,4 @@ Ouvrir l'adresse dans **Chrome**, menu **⋮**, puis **Installer l'application**
 
 ## Modifier le contenu
 
-Tout est dans `donnees.js` : `T` (talents), `H` (modes d'emploi), `B` (boss), `L` (leçons). Après chaque modification, augmenter le numéro de `CACHE` au début de `sw.js`, sinon les téléphones gardent l'ancienne version.
+Tout est dans `donnees.js` : `T` (talents), `H` (modes d'emploi), `B` (boss), `L` (leçons), `POS` (place de chaque talent dans l'arbre). Après chaque modification, augmenter le numéro de `CACHE` au début de `sw.js`, sinon les téléphones gardent l'ancienne version.

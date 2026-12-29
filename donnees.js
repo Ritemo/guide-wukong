@@ -5,8 +5,8 @@ const T=[
 ['endu','e','Résistance*',1,2,1,20,8,'e',{},'Le sprint coûte moins d\'endurance.'],
 ['agil','e','Agilité simiesque',1,2,2,74,13,'e',{},"L'esquive coûte moins d'endurance.","L'esquive est ta défense principale : tu esquiveras plus et il te restera de quoi riposter."],
 ['evig','e','Vigueur perpétuelle*',1,1,1,30,0,'e',{a:['endu']},"L'endurance revient un peu plus vite quand elle est vide."],
-['habi','e','Esquive habile',1,1,1,50,0,'e',{a:['agil']},'La première esquive est plus agile.',"Ta première esquive devient plus souple, celle qui te sauve sur l'ouverture d'un boss."],
-['sang','e','Sang-froid',2,1,1,71,0,'eo',{a:['evig','agil']},"Esquiver n'interrompt plus le combo léger.","Tu gardes ton combo même en esquivant, donc tu atteins bien plus souvent le dernier coup, le plus puissant."],
+['habi','e','Esquive habile',1,1,1,68,0,'e',{a:['agil']},'La première esquive est plus agile.',"Ta première esquive devient plus souple, celle qui te sauve sur l'ouverture d'un boss."],
+['sang','e','Sang-froid',2,1,1,71,0,'eo',{a:['evig','habi']},"Esquiver n'interrompt plus le combo léger.","Tu gardes ton combo même en esquivant, donc tu atteins bien plus souvent le dernier coup, le plus puissant."],
 ['leger','e','Poids plume*',1,1,1,14,0,'',{a:['sang']},"Le saut coûte beaucoup moins d'endurance."],
 ['auda','e','Geste audacieux*',1,2,2,57,8,'eo',{a:['sang']},"L'esquive parfaite donne plus de concentration.","Chaque esquive parfaite remplit davantage ta jauge, donc plus d'attaques lourdes et plus de soins Exaltation."],
 ['souf','e','Souffle maîtrisé*',1,2,2,40,8,'e',{a:['leger']},"L'endurance revient bien plus vite au-dessus de la moitié de la vie."],
@@ -20,7 +20,7 @@ const T=[
 ['cach','a','Force cachée*',2,1,1,28,0,'o',{a:['robu']},'Dernier coup possible, plus faible, sans endurance.'],
 ['tour','a','Bâton tournoyant mobile',1,1,1,24,0,'',{},'Avance en faisant tournoyer le bâton et dévie les projectiles.'],
 ['fente','a','Fente intrépide*',1,1,1,20,0,'o',{a:['tour']},'Triangle pendant le tournoiement mobile bouscule les ennemis.'],
-['lueur','a',"Lueur d'espoir*",2,1,1,14,0,'',{a:['tour','fini']},'Bloquer des projectiles donne plus de concentration.'],
+['lueur','a',"Lueur d'espoir*",2,1,1,14,0,'',{a:['fente','fini']},'Bloquer des projectiles donne plus de concentration.'],
 ['grac','a','Tourbillon gracieux*',1,1,1,12,0,'',{a:['lueur']},"Le tournoiement coûte moins d'endurance."],
 ['rota','a','Rotation concentrée*',1,1,1,14,0,'',{a:['grac']},'Le tournoiement mobile donne beaucoup plus de concentration.'],
 ['cons','v','Constitution robuste',1,6,6,63,6,'s',{},'Augmente la vie maximale.','Plus de vie pardonne une erreur de plus, utile tant que tu apprends les attaques des boss.'],
@@ -37,42 +37,42 @@ const T=[
 ['inst','b','Instinct*',1,3,2,44,8,'e',{s:3},"Les attaques lourdes chargées coûtent moins d'endurance."],
 ['poly','b','Polyvalence*',1,3,3,54,7,'o',{s:3},'Les lourdes placées dans un combo léger font plus de dégâts.','Elle renforce les lourdes que tu places dans un combo, donc aussi ton contre.'],
 ['mouv','b','Mouvements vifs',1,4,3,46,8,'o',{s:10},'Les postures se chargent plus vite.'],
-['seco','b','Dégâts secondaires*',2,2,2,55,8,'o',{s:3},"Dégâts supplémentaires selon la vie restante de l'ennemi.","Tes lourdes entament davantage les boss qui ont encore beaucoup de vie."],
+['seco','b','Dégâts secondaires*',2,2,2,55,8,'o',{s:10},"Dégâts supplémentaires selon la vie restante de l'ennemi.","Tes lourdes entament davantage les boss qui ont encore beaucoup de vie."],
 ['effo','b','Effort*',2,1,1,24,0,'o',{s:20},'Lourdes de combo possibles sans point, mais affaiblies.'],
 ['forc','f','Force déchaînée',1,1,1,44,0,'eo',{},'Permet de courir en chargeant.',"Tu charges ta lourde tout en restant mobile, pratique avant d'engager."],
 ['cont','f','Contre-courant résolu',1,1,1,78,0,'os',{},"Triangle dans un combo léger, avec un point : une frappe qui annule l'attaque ennemie si elle est bien placée.","C'est ce qui se rapproche le plus d'une parade : Triangle pendant ton combo, juste quand le boss frappe, et tu ne subis rien."],
-['rafa','f','Rafale tourbillonnante',1,1,1,48,0,'o',{s:3,a:['cont']},'Après un contre réussi, le combo léger reprend au troisième coup.'],
-['ciel','f','Frappe du ciel*',1,1,1,64,0,'o',{s:3,a:['cont']},'Après une frappe résolue, une deuxième lourde plonge du ciel.','Tu enchaînes une grosse frappe après ton contre et consommes un second point, donc un second soin.'],
-['regn','f','Revigoration*',1,1,1,67,0,'os',{s:10,a:['ciel','rafa']},'Une frappe résolue réussie rend beaucoup de concentration.','Un contre réussi te rembourse presque : le cycle contre, lourde, soin devient bien plus fréquent.'],
-['avan','f','Position avantageuse*',2,1,1,50,0,'o',{s:10,a:['ciel']},'La frappe du ciel gagne en dégâts selon les points accumulés.'],
+['rafa','f','Rafale tourbillonnante',1,1,1,62,0,'o',{s:3,a:['cont']},'Après un contre réussi, le combo léger reprend au troisième coup.',"C'est le passage obligé vers la frappe du ciel, et ton combo repart presque à la fin après un contre réussi."],
+['ciel','f','Frappe du ciel*',1,1,1,64,0,'o',{s:3,a:['rafa']},'Après une frappe résolue, une deuxième lourde plonge du ciel.','Tu enchaînes une grosse frappe après ton contre et consommes un second point, donc un second soin.'],
+['regn','f','Revigoration*',1,1,1,67,0,'os',{s:10,a:['ciel']},'Une frappe résolue réussie rend beaucoup de concentration.','Un contre réussi te rembourse presque : le cycle contre, lourde, soin devient bien plus fréquent.'],
+['avan','f','Position avantageuse*',2,1,1,50,0,'o',{s:10,a:['regn']},'La frappe du ciel gagne en dégâts selon les points accumulés.'],
 ['fer','f','Résolution de fer*',1,2,1,36,10,'s',{s:3,a:['forc']},'Moins de dégâts subis pendant une lourde chargée.'],
 ['ecra','f','Force écrasante*',1,2,2,44,8,'o',{s:10,a:['fer']},"Les lourdes chargées d'écrasement font plus de dégâts."],
 ['paix','f','La paix du péril',2,1,1,42,0,'e',{s:20,a:['ecra']},"L'esquive parfaite conserve la concentration en cours de charge."],
-['pili','p','Posture de pilier',1,1,1,34,0,'',{s:5},'Maintiens Triangle pour grimper sur le bâton, hors des attaques au sol.'],
-['acie',"p","Pilier d'acier*",1,2,1,14,6,'',{s:5,a:['pili']},"Rester perché coûte moins d'endurance."],
-['bala','p','Vent balayant',1,1,1,30,0,'o',{s:5,a:['pili']},'Triangle dans un combo léger : coup tournoyant aérien, idéal contre les groupes.'],
-['bene','p','Bénédiction du vent*',1,1,1,18,0,'s',{s:5,a:['bala']},'Moins de dégâts subis pendant Vent balayant.'],
+['pili','p','Posture de pilier',1,1,1,34,0,'',{l:5},'Maintiens Triangle pour grimper sur le bâton, hors des attaques au sol.'],
+['acie',"p","Pilier d'acier*",1,2,1,14,6,'',{s:3,a:['pili']},"Rester perché coûte moins d'endurance."],
+['bala','p','Vent balayant',1,1,1,30,0,'o',{s:3,a:['pili']},'Triangle dans un combo léger : coup tournoyant aérien, idéal contre les groupes.'],
+['bene','p','Bénédiction du vent*',1,1,1,18,0,'s',{s:3,a:['bala']},'Moins de dégâts subis pendant Vent balayant.'],
 ['perc','p','Pause céleste*',1,1,1,12,0,'s',{s:10,a:['acie']},'Boire à la gourde en étant perché, avec 3 points ou plus.'],
-['bara','p','Vent tourbillonnant*',1,1,1,18,0,'o',{s:10,a:['bala']},'Série de coups rapides après Vent balayant.'],
-['mont','p','Montagne dressée*',2,1,1,10,0,'',{s:10,a:['acie']},'Tu ne tombes plus du bâton.'],
+['bara','p','Vent tourbillonnant*',1,1,1,18,0,'o',{s:10,a:['bene']},'Série de coups rapides après Vent balayant.'],
+['mont','p','Montagne dressée*',2,1,1,10,0,'',{s:10,a:['perc']},'Tu ne tombes plus du bâton.'],
 ['effv','p','Vent dévastateur*',2,1,1,14,0,'o',{s:20,a:['bara']},'Dépense tous les points pour des dégâts bonus.'],
 ['esto','t',"Posture d'estocade",1,1,1,36,0,'o',{l:20},'Maintiens puis relâche Triangle pour une estocade à longue portée.'],
-['empr','t','Force empruntée*',1,2,1,18,6,'e',{l:20,a:['esto']},"Toucher un ennemi rend plus d'endurance."],
-['defo','t','Défense offensive',1,1,1,34,0,'e',{l:20,a:['esto']},"Triangle après un coup léger : bond en arrière, puis fente avec un point."],
-['rafe','t','Estocades en rafale*',2,1,1,24,0,'o',{l:20,a:['esto']},'Maintiens Carré après une lourde pour une rafale de coups.'],
+['empr','t','Force empruntée*',1,2,1,18,6,'e',{l:20,s:3,a:['esto']},"Toucher un ennemi rend plus d'endurance."],
+['defo','t','Défense offensive',1,1,1,34,0,'e',{l:20,s:3,a:['esto']},"Triangle après un coup léger : bond en arrière, puis fente avec un point."],
+['rafe','t','Estocades en rafale*',2,1,1,24,0,'o',{l:20,s:3,a:['empr','defo']},'Maintiens Carré après une lourde pour une rafale de coups.'],
 ['casc','t','Cascade*',1,1,1,18,0,'o',{l:20,s:10,a:['rafe']},'Chaque coup de la rafale augmente les chances de critique.'],
 ['adap','t','Adaptabilité*',1,1,1,14,0,'',{l:20,s:10,a:['rafe']},'Bond en arrière possible après la rafale.'],
-['impl','t','Implacable*',1,1,1,18,0,'o',{l:20,s:10,a:['esto']},'Plus de dégâts chargés sur un ennemi déséquilibré.'],
-['chan','t','Coup de chance*',1,1,1,24,0,'s',{l:20,s:10,a:['defo']},'Brève invincibilité sur la fente après un bond réussi.'],
-['dans','t','Danse mortelle',2,1,1,20,0,'o',{l:20,s:20,a:['esto']},"Avec 4 points, estocade automatique après une esquive."],
+['impl','t','Implacable*',1,1,1,18,0,'o',{l:20,s:10,a:['casc']},'Plus de dégâts chargés sur un ennemi déséquilibré.'],
+['chan','t','Coup de chance*',1,1,1,24,0,'s',{l:20,s:10,a:['adap']},'Brève invincibilité sur la fente après un bond réussi.'],
+['dans','t','Danse mortelle',2,1,1,20,0,'o',{l:20,s:20,a:['impl']},"Avec 4 points, estocade automatique après une esquive."],
 ['flux','t','Flux et reflux*',2,1,1,18,0,'e',{l:20,s:20,a:['chan']},"Plus de coût d'endurance un court instant après un bond réussi."],
-['cras','i','Crash',1,0,2,46,14,'mo',{},"Plus de dégâts sur un ennemi immobilisé."],
-['stag','i','Stagnation*',1,0,2,45,12,'m',{},"Frapper un ennemi immobilisé allonge la prochaine immobilisation.","Contre un boss long, chaque immobilisation dure un peu plus que la précédente."],
-['evan','i','Évanescence',1,0,1,40,0,'mo',{},"Immobiliser pile pendant son attaque dure plus longtemps et augmente les dégâts subis."],
-['proi','i','Proie facile*',1,0,1,20,0,'m',{},'Ton premier coup léger porte de plus loin sur un ennemi immobilisé.'],
-['ecla','i','Éclats spirituels',2,0,1,47,0,'m',{},"Rend du mana quand tu brises l'immobilisation.","Le mana est rare au début : un sort en partie remboursé, c'est un lancer de plus par combat."],
-['chai','i','Chaîne ininterrompue*',2,0,1,30,0,'m',{},"Lancer Immobiliser n'interrompt plus le combo léger."],
-['temp','i','Pacte du temps*',2,0,1,22,0,'m',{},"Immobilise bien plus longtemps contre du mana en plus."]
+['cras','i','Crash',1,2,2,46,14,'mo',{},"Plus de dégâts sur un ennemi immobilisé."],
+['stag','i','Stagnation*',1,2,2,45,12,'m',{},"Frapper un ennemi immobilisé allonge la prochaine immobilisation.","Contre un boss long, chaque immobilisation dure un peu plus que la précédente."],
+['evan','i','Évanescence',1,1,1,40,0,'mo',{a:['cras']},"Immobiliser pile pendant son attaque dure plus longtemps et augmente les dégâts subis."],
+['proi','i','Proie facile*',1,1,1,20,0,'m',{a:['stag']},'Ton premier coup léger porte de plus loin sur un ennemi immobilisé.'],
+['ecla','i','Éclats spirituels',2,1,1,47,0,'m',{a:['evan']},"Rend du mana quand tu brises l'immobilisation.","Le mana est rare au début : un sort en partie remboursé, c'est un lancer de plus par combat."],
+['chai','i','Chaîne ininterrompue*',1,1,1,30,0,'m',{a:['proi']},"Lancer Immobiliser n'interrompt plus le combo léger."],
+['temp','i','Pacte du temps*',2,1,1,22,0,'m',{a:['ecla','chai']},"Immobilise bien plus longtemps contre du mana en plus."]
 ].map(([id,g,nm,c,mx,am,p,d,s,r,fx,why])=>({id,g,nm,c,mx:mx||6,unk:!mx,am,p,d,s,r,fx,why}));
 const H={
 endu:"Utile pour traverser une zone ou rejoindre un boss qui recule. En combat, tu marches plus que tu ne cours : ce n'est pas prioritaire.",
@@ -175,3 +175,32 @@ const L=[
 ['tran','p',"La transformation","Presque une seconde vie",["Transformé, tu as une barre de vie à part.","Garde-la pour la phase la plus dure ou pour un moment où tu allais mourir."]],
 ['prep','v',"Avant un boss","Trois gestes au sanctuaire",["Dépense tes étincelles, et déplace-les si besoin : c'est gratuit.","Regarde si tu peux fabriquer un meilleur bâton ou une meilleure armure.","Après cinq ou six échecs, va explorer : mourir ne te fait rien perdre, et tu reviendras plus fort."]]
 ];
+
+// Place de chaque talent sur l'écran du jeu : x, y, grand rond (1) ou non
+const POS={endu:[207,242],agil:[312,242],evig:[189,324],habi:[330,324],sang:[260,403,1],leger:[205,484],auda:[315,484],souf:[193,566],ombre:[327,566],mirage:[289,646,1],
+vif:[483,242],fini:[469,324],plon:[464,404],delu:[465,485,1],robu:[473,566],cach:[488,646,1],tour:[604,242],fente:[618,324],lueur:[624,403,1],grac:[615,566],rota:[600,646],
+cons:[759,242],vigu:[881,242],fleau:[759,352],inte:[881,352],peau:[821,459,1],eveil:[737,503,1],puis:[904,503,1],prof:[737,600,1],endf:[904,600,1],elan:[821,646,1],
+exal:[284,209],inst:[284,301],poly:[284,382],mouv:[284,472],seco:[284,552,1],effo:[284,646,1],
+forc:[400,209],fer:[400,327],ecra:[400,497],paix:[400,646,1],cont:[497,209],rafa:[497,301],ciel:[497,382],regn:[497,472],avan:[497,552,1],
+pili:[679,209],acie:[631,301],perc:[631,472],mont:[631,552,1],bala:[728,301],bene:[728,382],bara:[728,497],effv:[728,646,1],
+esto:[911,209],empr:[863,301],defo:[960,301],rafe:[911,382,1],casc:[863,472],impl:[863,552],dans:[863,646,1],adap:[960,472],chan:[960,552],flux:[960,646,1],
+cras:[277,240],stag:[381,240],evan:[264,371],proi:[397,371],ecla:[270,480,1],chai:[390,480],temp:[330,600,1]};
+// Seuils des points de concentration (médaillons tout à gauche des postures)
+const MED=[[157,255,3,'2e point'],[157,422,10,'3e point'],[157,590,20,'4e point']];
+// Sort voisin d'Immobiliser, affiché en repère seulement
+const VOISIN=[[750,240],[710,371,1],[790,371],[676,480],[825,480],[750,600,1]];
+const ONG=[['f','Fondamentaux','eav'],['p','Postures','bfpt'],['m','Mysticisme','i']];
+// Titre de colonne, centre à l'écran, étirement horizontal
+const COL={e:['Endurance',260,1.35],a:['Arts martiaux',543,1.2],v:['Survie',821,1.44],b:['Base',220,1.35],f:['Écrasement',449,1.9],p:['Pilier',679,1.85],t:['Estocade',911,1.85],i:['Immobiliser',331,1.45]};
+// Repères écrits pour les talents qui ne se comptent pas en colonne
+const OU={sang:'au milieu, là où les deux branches se croisent',rafe:'au milieu, là où les deux branches se croisent',pili:'tout en haut, seul au centre',esto:'tout en haut, seul au centre',temp:'tout en bas, au centre',mirage:'tout en bas de la branche de droite',
+cons:'en haut à gauche',vigu:'en haut à droite',fleau:'deuxième ligne, à gauche',inte:'deuxième ligne, à droite',peau:'au sommet du cercle du bas',eveil:'dans le cercle du bas, en haut à gauche',puis:'dans le cercle du bas, en haut à droite',prof:'dans le cercle du bas, en bas à gauche',endf:'dans le cercle du bas, en bas à droite',elan:'tout en bas du cercle'};
+// Dessins des talents
+const GL={endu:'M4 18h12l4-3-5-3V6H9v7l-5 2z',agil:'M12 12a2 2 0 1 1 2 2a4 4 0 1 1 3-6a7 7 0 1 1-10 10',evig:'M11 4L6 12h4l-1 8 6-9h-4zM18 15v5M15.500 17.500h5',habi:'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3',sang:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 3a4.500 4.500 0 0 1 0 9a4.500 4.500 0 0 0 0 9',leger:'M4 19Q8 4 19 9M15 5l4 4-5 3',auda:'M12 3l2 6 6 1-5 4 2 7-5-4-5 4 2-7-5-4 6-1z',souf:'M11 19S4 14 4 9a3.500 3.500 0 0 1 7-1a3.500 3.500 0 0 1 7 1M14 15h6M13 19h5',ombre:'M9 7a2.500 2.500 0 1 0 .01 0M5 20v-4q4-4 8 0v4M16 5a2.500 2.500 0 0 1 0 5M16 13q4 1 4 4v3',mirage:'M12 7a2.500 2.500 0 1 0 .01 0M8 20v-3q4-4 8 0v3M4 5l2 2M20 5l-2 2M12 2v2M3 12h2M19 12h2',
+vif:'M4 20L20 4M12 4h8v8',fini:'M5 19L10 14M14 10L19 5M12 9a3 3 0 1 0 .01 0',plon:'M12 3v13M6 10l6 6 6-6M5 21h14',delu:'M5 4l3 8M12 4v10M19 4l-3 8M4 20q8-6 16 0',robu:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM8 16l8-8',cach:'M6 18L18 6M9 20L20 9M4 14l3-3',tour:'M12 4v16M4 12h16M6.500 6.500l11 11M17.500 6.500l-11 11',fente:'M12 6v12M6 12h12M19 5a10 10 0 0 1 0 14M5 5a10 10 0 0 0 0 14',lueur:'M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.500 5.500l2 2M16.500 16.500l2 2M18.500 5.500l-2 2M7.500 16.500l-2 2',grac:'M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8M12 9v6M9 12h6',rota:'M4 8h10v10M20 16H10V6',
+cons:'M12 20S4 15 4 9a4 4 0 0 1 8-1.500a4 4 0 0 1 8 1.500c0 6-8 11-8 11z',vigu:'M13 2L5 13h6l-1 9 9-12h-6z',fleau:'M12 4v5M12 15v5M4 12h5M15 12h5M6 6l3 3M18 18l-3-3M18 6l-3 3M6 18l3-3',inte:'M6 4q4 8 2 16M12 3q3 8 1 17M18 5q2 7-1 14',peau:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6z',eveil:'M7 18a4 4 0 0 1 0-8a5 5 0 0 1 9.500-1a4.500 4.500 0 0 1 .5 9z',puis:'M12 3l2 7h7l-6 4 2 7-5-4-5 4 2-7-6-4h7z',prof:'M11 3L5 12h4l-1 7 6-9h-4zM15 15h6M14 19h5',endf:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM12 8v8M8 12h8',elan:'M12 21c-5 0-7-4-6-8c1 2 2 2 3 2c-1-5 1-9 4-12c0 5 6 6 6 12c0 4-3 6-7 6z',
+exal:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8v8M8 12h8',inst:'M6 18L18 6M5 11l3-3M13 19l3-3',poly:'M17 4L8 13l8 2-9 6',mouv:'M4 20L16 8M15 4l5 5M3 13l4-4M11 21l4-4',seco:'M5 19L15 9M14 4a6 6 0 1 1 6 6',effo:'M17 4L8 13l8 2-9 6M4 6h.01M20 18h.01',
+forc:'M8 20L20 8M3 8h8M3 12h6M3 16h4',cont:'M5 4l14 16M14 3l-4 18',rafa:'M5 19L19 5M19 12a7 7 0 1 1-7-7',ciel:'M17 4a9 9 0 1 0 3 13a7 7 0 1 1-3-13z',regn:'M14 3.500a9 9 0 1 0 6 13M17 7a3 3 0 1 0 .01 0',avan:'M4 5l11 15M11 4L7 20M18 4a2.500 2.500 0 1 0 .01 0',fer:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM8 8l8 8',ecra:'M5 20L14 11M12 4l8 8-4 4-8-8z',paix:'M4 20L16 8M18 14a2.500 2.500 0 1 0 .01 0M4 8q3-5 8-4',
+pili:'M12 9v12M8 21h8M12 3a2.500 2.500 0 1 0 .01 0',acie:'M12 9v12M4 21h16M7 16l-3 5M17 16l3 5M12 3a2.500 2.500 0 1 0 .01 0',bala:'M12 9v7M12 3a2.500 2.500 0 1 0 .01 0M4 15a8 4 0 1 0 16 0',bene:'M12 9v7M12 3a2.500 2.500 0 1 0 .01 0M4 15a8 4 0 1 0 16 0M4 8q2 3 4 3M20 8q-2 3-4 3',perc:'M9 9v12M5 21h8M9 3a2.500 2.500 0 1 0 .01 0M17 8a2 2 0 1 0 .01 0M17 12a3 3 0 1 0 .01 0',bara:'M6 4q14 4 2 9q-4 4 10 7M18 4q-14 5-2 9',mont:'M6 4l10 15M20 14l-4 5-6 1',effv:'M12 12q0-7 7-7M12 12q7 0 7 7M12 12q0 7-7 7M12 12q-7 0-7-7',
+esto:'M3 12h18M17 8l4 4-4 4',empr:'M3 15h18M5 10q7-7 13-1M18 5v4h-4',defo:'M20 16H6M10 12l-4 4 4 4M5 9q8-6 15 1',rafe:'M3 12h18M5 6l15 4M5 18l15-4',casc:'M3 12h12M4 7l10 3M4 17l10-3M18 6v12M15 12h6',adap:'M20 12H8M20 17H8M12 8l-4 4 4 4M5 7q8-5 14 0',impl:'M3 12h18M13 12l5-7M13 12l5 7M8 12l4-5M8 12l4 5',chan:'M3 12h5M16 12h5M12 8a4 4 0 1 0 .01 0',dans:'M3 12q4.500-8 9 0t9 0M3 12q4.500 8 9 0t9 0',flux:'M2 12h5M17 12h5M12 5l5 7-5 7-5-7z',
+cras:'M4 20L13 11M11 5l8 8M19 3l-3 3M22 9h-3M14 1v3',stag:'M6 4v16M11 4v16M15 8h5M15 12h5M15 16h5',evan:'M5 5l14 14M19 5L5 19M12 3v3M12 18v3',proi:'M5 19L19 5M7 7l3 3M14 14l3 3',ecla:'M12 4l4 8-4 8-4-8zM3 12h2M19 12h2',chai:'M9 8a4 4 0 1 0 0 8M9 12h6M15 8a4 4 0 1 1 0 8',temp:'M6 3h12M6 21h12M7 3c0 6 10 12 10 18M17 3c0 6-10 12-10 18'};
