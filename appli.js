@@ -10,7 +10,7 @@ const K='guide-wukong',START={lv:{cons:1,cont:1,cras:1,exal:2},no:{},bo:{garde:1
 let S,hist=[],tab='f',q='',mine=false,cur='',scr={};
 const clean=o=>{const r={lv:{},no:{},bo:{},st:ST.some(x=>x[0]===o?.st)?o.st:'q',xp:Math.min(400,Math.max(1,o?.xp|0||1))};
  for(const t of T){const n=Math.min(t.mx,Math.max(0,o?.lv?.[t.id]|0));if(n)r.lv[t.id]=n;if(o?.no?.[t.id])r.no[t.id]=1}
- for(const b of B)if(o?.bo?.[b.id])r.bo[b.id]=1;return r};
+ for(const b of B)if((o?.bo||START.bo)[b.id])r.bo[b.id]=1;return r};
 try{S=clean(JSON.parse(localStorage.getItem(K))||START)}catch(e){S=clean(START)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const nom=t=>t.nm.replace('*',''),pl=(n,w)=>n+' '+w+(n>1?'s':'');
