@@ -1,5 +1,5 @@
 // Changer ce numéro à chaque modification de l'appli, sinon les téléphones gardent l'ancienne version.
-const CACHE = "guide-wukong-v4";
+const CACHE = "guide-wukong-v5";
 const FICHIERS = ["./", "./style.css", "./donnees.js", "./appli.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png",
   "./polices/philosopher-latin-700-normal.woff2", "./polices/alegreya-sans-latin-400-normal.woff2", "./polices/alegreya-sans-latin-700-normal.woff2", "./polices/alegreya-sans-latin-800-normal.woff2"];
 

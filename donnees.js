@@ -2,11 +2,11 @@
 // id, groupe, nom (* = traduit), coût, max, max conseillé, priorité, baisse par niveau, styles, prérequis, effet, pourquoi
 const G={e:'Fondamentaux, Endurance',a:'Fondamentaux, Arts martiaux',v:'Fondamentaux, Survie',b:'Postures, Base',f:"Postures, Écrasement",p:'Postures, Pilier',t:"Postures, Estocade",i:'Mysticisme, Immobiliser'},STF='bfpt';
 const T=[
-['endu','e','Résistance*',1,2,1,20,8,'e',{},'Le sprint coûte moins d\'endurance.'],
+['endu','e','Vitalité',1,2,1,20,8,'e',{},'Le sprint coûte moins d\'endurance.'],
 ['agil','e','Agilité simiesque',1,2,2,74,13,'e',{},"L'esquive coûte moins d'endurance.","L'esquive est ta défense principale : tu esquiveras plus et il te restera de quoi riposter."],
-['evig','e','Vigueur perpétuelle*',1,1,1,30,0,'e',{a:['endu']},"L'endurance revient un peu plus vite quand elle est vide."],
+['evig','e','Vigueur perpétuelle',1,1,1,30,0,'e',{a:['endu']},"L'endurance revient un peu plus vite quand elle est vide."],
 ['habi','e','Esquive habile',1,1,1,68,0,'e',{a:['agil']},'La première esquive est plus agile.',"Ta première esquive devient plus souple, celle qui te sauve sur l'ouverture d'un boss."],
-['sang','e','Sang-froid',2,1,1,71,0,'eo',{a:['evig','habi']},"Esquiver n'interrompt plus le combo léger.","Tu gardes ton combo même en esquivant, donc tu atteins bien plus souvent le dernier coup, le plus puissant."],
+['sang','e','Sang-froid',2,1,1,71,0,'eo',{t:['evig','habi']},"Esquiver n'interrompt plus le combo léger.","Tu gardes ton combo même en esquivant, donc tu atteins bien plus souvent le dernier coup, le plus puissant."],
 ['leger','e','Poids plume*',1,1,1,14,0,'',{a:['sang']},"Le saut coûte beaucoup moins d'endurance."],
 ['auda','e','Geste audacieux*',1,2,2,57,8,'eo',{a:['sang']},"L'esquive parfaite donne plus de concentration.","Chaque esquive parfaite remplit davantage ta jauge, donc plus d'attaques lourdes et plus de soins Exaltation."],
 ['souf','e','Souffle maîtrisé*',1,2,2,40,8,'e',{a:['leger']},"L'endurance revient bien plus vite au-dessus de la moitié de la vie."],
@@ -20,7 +20,7 @@ const T=[
 ['cach','a','Force cachée*',2,1,1,28,0,'o',{a:['robu']},'Dernier coup possible, plus faible, sans endurance.'],
 ['tour','a','Bâton tournoyant mobile',1,1,1,24,0,'',{},'Avance en faisant tournoyer le bâton et dévie les projectiles.'],
 ['fente','a','Fente intrépide*',1,1,1,20,0,'o',{a:['tour']},'Triangle pendant le tournoiement mobile bouscule les ennemis.'],
-['lueur','a',"Lueur d'espoir*",2,1,1,14,0,'',{a:['fente','fini']},'Bloquer des projectiles donne plus de concentration.'],
+['lueur','a',"Lueur d'espoir*",2,1,1,14,0,'',{t:['fente','fini']},'Bloquer des projectiles donne plus de concentration.'],
 ['grac','a','Tourbillon gracieux*',1,1,1,12,0,'',{a:['lueur']},"Le tournoiement coûte moins d'endurance."],
 ['rota','a','Rotation concentrée*',1,1,1,14,0,'',{a:['grac']},'Le tournoiement mobile donne beaucoup plus de concentration.'],
 ['cons','v','Constitution robuste',1,6,6,63,6,'s',{},'Augmente la vie maximale.','Plus de vie pardonne une erreur de plus, utile tant que tu apprends les attaques des boss.'],
@@ -59,7 +59,7 @@ const T=[
 ['esto','t',"Posture d'estocade",1,1,1,36,0,'o',{l:20},'Maintiens puis relâche Triangle pour une estocade à longue portée.'],
 ['empr','t','Force empruntée*',1,2,1,18,6,'e',{l:20,s:3,a:['esto']},"Toucher un ennemi rend plus d'endurance."],
 ['defo','t','Défense offensive',1,1,1,34,0,'e',{l:20,s:3,a:['esto']},"Triangle après un coup léger : bond en arrière, puis fente avec un point."],
-['rafe','t','Estocades en rafale*',2,1,1,24,0,'o',{l:20,s:3,a:['empr','defo']},'Maintiens Carré après une lourde pour une rafale de coups.'],
+['rafe','t','Estocades en rafale*',2,1,1,24,0,'o',{l:20,s:3,t:['empr','defo']},'Maintiens Carré après une lourde pour une rafale de coups.'],
 ['casc','t','Cascade*',1,1,1,18,0,'o',{l:20,s:10,a:['rafe']},'Chaque coup de la rafale augmente les chances de critique.'],
 ['adap','t','Adaptabilité*',1,1,1,14,0,'',{l:20,s:10,a:['rafe']},'Bond en arrière possible après la rafale.'],
 ['impl','t','Implacable*',1,1,1,18,0,'o',{l:20,s:10,a:['casc']},'Plus de dégâts chargés sur un ennemi déséquilibré.'],
@@ -72,7 +72,7 @@ const T=[
 ['proi','i','Proie facile*',1,1,1,20,0,'m',{a:['stag']},'Ton premier coup léger porte de plus loin sur un ennemi immobilisé.'],
 ['ecla','i','Éclats spirituels',2,1,1,47,0,'m',{a:['evan']},"Rend du mana quand tu brises l'immobilisation.","Le mana est rare au début : un sort en partie remboursé, c'est un lancer de plus par combat."],
 ['chai','i','Chaîne ininterrompue*',1,1,1,30,0,'m',{a:['proi']},"Lancer Immobiliser n'interrompt plus le combo léger."],
-['temp','i','Pacte du temps*',2,1,1,22,0,'m',{a:['ecla','chai']},"Immobilise bien plus longtemps contre du mana en plus."]
+['temp','i','Pacte du temps*',2,1,1,22,0,'m',{t:['ecla','chai']},"Immobilise bien plus longtemps contre du mana en plus."]
 ].map(([id,g,nm,c,mx,am,p,d,s,r,fx,why])=>({id,g,nm,c,mx:mx||6,unk:!mx,am,p,d,s,r,fx,why}));
 const H={
 endu:"Utile pour traverser une zone ou rejoindre un boss qui recule. En combat, tu marches plus que tu ne cours : ce n'est pas prioritaire.",
@@ -189,7 +189,7 @@ cras:[277,240],stag:[381,240],evan:[264,371],proi:[397,371],ecla:[270,480,1],cha
 const MED=[[157,255,3,'2e point'],[157,422,10,'3e point'],[157,590,20,'4e point']];
 // Sort voisin d'Immobiliser, affiché en repère seulement
 const VOISIN=[[750,240],[710,371,1],[790,371],[676,480],[825,480],[750,600,1]];
-const ONG=[['f','Fondamentaux','eav'],['p','Postures','bfpt'],['m','Mysticisme','i']];
+const ONG=[['f','Fondamentaux','eav'],['p','Postures','bfpt','Postures de bâton'],['m','Mysticisme','i']];
 // Titre de colonne, centre à l'écran, étirement horizontal
 const COL={e:['Endurance',260,1.35],a:['Arts martiaux',543,1.2],v:['Survie',821,1.44],b:['Base',220,1.35],f:['Écrasement',449,1.9],p:['Pilier',679,1.85],t:['Estocade',911,1.85],i:['Immobiliser',331,1.45]};
 // Repères écrits pour les talents qui ne se comptent pas en colonne

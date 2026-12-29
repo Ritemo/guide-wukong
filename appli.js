@@ -6,23 +6,25 @@ const I=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></sv
 const ST=[['q','Équilibré'],['s','Survivre'],['o','Plus de dégâts'],['e',"Plus d'endurance"],['m','Mieux immobiliser']];
 const PAL=[[3,'2e'],[10,'3e'],[20,'4e']],STF='bfpt';
 const TY={o:'Obligatoire',f:'Facultatif',s:'Secret'};
-const K='guide-wukong',START={lv:{cons:1,cont:1,cras:1,exal:2},no:{},bo:{garde:1,lingxuzi:1,guangmou:1},st:'q',xp:10};
+const K='guide-wukong',START={lv:{cons:1,cont:1,cras:1,exal:2},no:{},bo:{garde:1,lingxuzi:1,guangmou:1},st:'q',xp:10,sp:0};
 let S,hist=[],tab='f',sous='e',foc='',apres=null,q='',mine=false,cur='',scr={};
-const clean=o=>{const r={lv:{},no:{},bo:{},st:ST.some(x=>x[0]===o?.st)?o.st:'q',xp:Math.min(400,Math.max(1,o?.xp|0||1))};
+const clean=o=>{const r={lv:{},no:{},bo:{},st:ST.some(x=>x[0]===o?.st)?o.st:'q',xp:Math.min(400,Math.max(1,o?.xp|0||1)),sp:Math.min(99,Math.max(0,o?.sp|0))};
  for(const t of T){const n=Math.min(t.mx,Math.max(0,o?.lv?.[t.id]|0));if(n)r.lv[t.id]=n;if(o?.no?.[t.id])r.no[t.id]=1}
  for(const b of B)if((o?.bo||START.bo)[b.id])r.bo[b.id]=1;return r};
 try{S=clean(JSON.parse(localStorage.getItem(K))||START)}catch(e){S=clean(START)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const nom=t=>t.nm.replace('*',''),pl=(n,w)=>n+' '+w+(n>1?'s':'');
 const staff=lv=>T.reduce((n,t)=>n+(STF.includes(t.g)?(lv[t.id]||0)*t.c:0),0),total=lv=>T.reduce((n,t)=>n+(lv[t.id]||0)*t.c,0);
-const open=(t,lv)=>(!t.r.a||t.r.a.some(x=>lv[x]))&&(!t.r.s||staff(lv)>=t.r.s)&&(!t.r.l||S.xp>=t.r.l);
+const open=(t,lv)=>(!t.r.a||t.r.a.some(x=>lv[x]))&&(!t.r.t||t.r.t.every(x=>lv[x]))&&(!t.r.s||staff(lv)>=t.r.s)&&(!t.r.l||S.xp>=t.r.l);
+const VERS={endu:1,evig:1};
 const best=lv=>{const sf=staff(lv),thr=PAL.find(x=>x[0]>sf);let b=null;
  for(const t of T){const n=lv[t.id]||0;if(n>=t.am||S.no[t.id]||!open(t,lv))continue;
   let v=t.p-t.d*n+(S.st!=='q'&&t.s.includes(S.st)?22:0);
   if(STF.includes(t.g)&&thr)v+=thr[0]===3?25:thr[0]-sf<=3?14:4;
+  if(VERS[t.id]&&!n&&lv.habi&&!lv.sang)v+=60;
   if(!b||v>b.v)b={t,v}}return b&&b.t};
 const passe=(lv,t)=>{const a=staff(lv),b=a+(STF.includes(t.g)?t.c:0);return PAL.find(x=>x[0]>a&&x[0]<=b)};
-const need=t=>{const o=[],lv=S.lv;if(t.r.l&&S.xp<t.r.l)o.push('le niveau '+t.r.l);if(t.r.s&&staff(lv)<t.r.s)o.push(t.r.s+' étincelles en postures');if(t.r.a&&!t.r.a.some(x=>lv[x]))o.push(t.r.a.map(x=>nom(M[x])).join(' ou '));return o.join(' et ')};
+const need=t=>{const o=[],lv=S.lv;if(t.r.l&&S.xp<t.r.l)o.push('le niveau '+t.r.l);if(t.r.s&&staff(lv)<t.r.s)o.push(t.r.s+' étincelles en postures');if(t.r.a&&!t.r.a.some(x=>lv[x]))o.push(t.r.a.map(x=>nom(M[x])).join(' ou '));if(t.r.t)o.push(...t.r.t.filter(x=>!lv[x]).map(x=>nom(M[x])));return o.join(' et ')};
 const niv=(t,n)=>t.mx>1&&!t.unk?`, niveau ${n}`:'';
 
 /* pages */
@@ -41,7 +43,7 @@ conseil(){const lv=S.lv,t=best(lv),sf=staff(lv),nx=PAL.find(x=>x[0]>sf),got=1+PA
  for(let k=0;k<6;k++){const u=best(sim);if(!u)break;const ps=passe(sim,u);sim[u.id]=(sim[u.id]||0)+1;pl8+=`<li>${rowT(u,{n:nom(u)+niv(u,sim[u.id]),t:ps?`Débloque ton ${ps[1]} point de concentration`:u.fx,j:ps})}</li>`}
  const ps=t&&passe(lv,t);
  return `<header class="hero">${PAYS}<h1>Guide Wukong</h1><button class="lvl" data-a="profil">Niveau ${S.xp}</button></header>
-<section class="next">${t?`<div class="hd">${medT(t,1)}<div><small>Ta prochaine étincelle</small><h2>${nom(t)}${niv(t,(lv[t.id]||0)+1)}</h2></div></div><p>${t.why||t.fx}${ps?` <b>Elle débloque aussi ton ${ps[1]} point de concentration.</b>`:''}</p><button class="carte" data-v="${t.id}" aria-label="Voir ${nom(t)} dans l'arbre">${mini(t)}<span><b>Où la trouver</b> ${lieu(t)}</span></button><div class="acts"><button class="btn gold" data-a="add">C'est appris</button><button class="btn soft" data-t="${t.id}">Mode d'emploi</button></div><button class="lock" data-a="skip">Je ne peux pas encore la prendre</button>`:`<h2>Rien à conseiller</h2><p>Tous les talents accessibles sont pris. Mets ton niveau à jour pour en ouvrir d'autres.</p><button class="btn gold wide" data-a="profil">Changer mon niveau</button>`}</section>
+<section class="next">${t?`<div class="hd">${medT(t,1)}<div><small>Ta prochaine étincelle</small><h2>${nom(t)}${niv(t,(lv[t.id]||0)+1)}</h2></div></div><p>${VERS[t.id]&&lv.habi&&!lv.sang?t.fx+' Surtout, il faut les deux branches pour ouvrir Sang-froid.':t.why||t.fx}${ps?` <b>Elle débloque aussi ton ${ps[1]} point de concentration.</b>`:''}</p><button class="carte" data-v="${t.id}" aria-label="Voir ${nom(t)} dans l'arbre">${mini(t)}<span><b>Où la trouver</b> ${lieu(t)}</span></button>${S.sp&&S.sp<t.c?`<p class="garde">Elle coûte ${t.c} étincelles : garde celle que tu as jusqu'à la suivante.</p>`:''}<div class="acts"><button class="btn gold" data-a="add">C'est appris</button><button class="btn soft" data-t="${t.id}">Mode d'emploi</button></div><button class="lock" data-a="skip">Je ne peux pas encore la prendre</button><div class="res"><span>Étincelles en réserve</span><button data-y="-1" aria-label="Une étincelle de moins" ${S.sp?'':'disabled'}>−</button><b>${S.sp}</b><button data-y="1" aria-label="Une étincelle de plus">+</button></div>`:`<h2>Rien à conseiller</h2><p>Tous les talents accessibles sont pris. Mets ton niveau à jour pour en ouvrir d'autres.</p><button class="btn gold wide" data-a="profil">Changer mon niveau</button>`}</section>
 <section class="sec"><h2>Ton besoin du moment</h2><div class="chips">${ST.map(x=>`<button class="chip" data-s="${x[0]}" aria-pressed="${S.st===x[0]}">${x[1]}</button>`).join('')}</div></section>
 <section class="sec"><h2>Points de concentration</h2><div class="orbs">${[1,2,3,4].map(n=>`<i class="${n<=got?'f':''}"></i>`).join('')}<p>${nx?`Encore ${pl(nx[0]-sf,'étincelle')} en postures pour le ${nx[1]}`:'Les quatre points sont débloqués'}</p></div></section>
 ${pl8?`<section class="sec"><h2>Ensuite</h2><ul>${pl8}</ul></section>`:''}`},
@@ -62,13 +64,13 @@ ${p?`<section class="sec"><div class="next" style="margin:0 -4px"><small>Prochai
 };
 /* arbres */
 const lien=(a,b)=>{const [x1,y1]=a,[x2,y2]=b;return Math.abs(x1-x2)<4?`M${x1} ${y1}V${y2}`:`M${x1} ${y1}C${x1} ${(y1+y2)/2+6} ${x2} ${(y1+y2)/2-6} ${x2} ${y2}`};
-const ligs=g=>T.filter(t=>t.g===g&&t.r.a).flatMap(t=>t.r.a.map(p=>[p,t.id]));
+const ligs=g=>T.filter(t=>t.g===g&&(t.r.a||t.r.t)).flatMap(t=>(t.r.a||t.r.t).map(p=>[p,t.id]));
 const RG=n=>n+(n===1?'er':'e');
 function lieu(t){const o=ONG.find(x=>x[2].includes(t.g)),c=COL[t.g],p=POS[t.id];let w=OU[t.id];
  if(!w){const A=T.filter(u=>u.g===t.g&&(t.g==='b'||(POS[u.id][0]<c[1])===(p[0]<c[1]))&&!(OU[u.id]&&u.id!=='mirage')).sort((a,b)=>POS[a.id][1]-POS[b.id][1]),n=A.indexOf(t)+1;
   w=t.g==='b'?`${RG(n)} rond en partant du haut`:`${p[0]<c[1]?'à gauche':'à droite'}, ${RG(n)} rond en partant du haut`;
   if('pt'.includes(t.g))w=(p[0]<c[1]?'branche de gauche':'branche de droite')+`, ${RG(n)} rond`;if(t.g==='e'&&p[1]>403)w=(p[0]<c[1]?'sous la croisée, à gauche':'sous la croisée, à droite')+`, ${RG(n-2)} rond`}
- return `Onglet ${o[1]}${t.g==='b'?', colonne sans titre à droite des trois médaillons':', colonne '+c[0]} : ${w}.`}
+ return `Onglet ${o[3]||o[1]}${t.g==='b'?', colonne sans titre à droite des trois médaillons':', colonne '+c[0]} : ${w}.`}
 function mini(t){const o=ONG.find(x=>x[2].includes(t.g)),k=[...o[2]],p=POS[t.id],R=b=>b?29:21;
  return `<svg class="mini" viewBox="90 96 930 604" aria-hidden="true">${ONG.map((x,i)=>`<text x="${250+i*300}" y="128" class="${x===o?'o':''}">${x[1]}</text>`).join('')}<path class="sp" d="M90 146H1020"/>${k.filter(g=>g!=='b').map(g=>`<text x="${COL[g][1]}" y="${190}" class="${g===t.g?'h':''}">${COL[g][0]}</text>`).join('')}
 <g transform="translate(0 28) scale(1 .98)">${k.map(g=>`<path class="l${g===t.g?' h':''}" d="${ligs(g).map(e=>lien(POS[e[0]],POS[e[1]])).join('')}"/>`).join('')}${o[0]==='p'?MED.map(m=>`<circle class="n" cx="${m[0]}" cy="${m[1]}" r="26"/>`).join(''):''}${o[0]==='m'?VOISIN.map(m=>`<circle class="n" cx="${m[0]}" cy="${m[1]}" r="${R(m[2])}"/>`).join(''):''}${T.filter(u=>k.includes(u.g)&&u!==t).map(u=>`<circle class="n${S.lv[u.id]?' f':''}${u.g===t.g?' h':''}" cx="${POS[u.id][0]}" cy="${POS[u.id][1]}" r="${R(POS[u.id][2])}"/>`).join('')}
@@ -122,18 +124,19 @@ const vib=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)navigat
 function maj(){save();const y=scrollY;render();scrollTo(0,y);if(D.open&&vue){const c=$('body').scrollTop;remplir();$('body').scrollTop=c}}
 function change(f,m){const a=JSON.stringify(S);S=JSON.parse(a);f(S);maj();if(m)toast(m,'Annuler',()=>{S=JSON.parse(a);maj()})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#toast'))return;const d=b.dataset,act=d.a;
- const ref=['p','m','k','x','s','g','c'].find(k=>d[k]),dans=b.closest('#sheet')?'#sheet ':'main ';
+ const ref=['p','m','k','x','s','g','c','y'].find(k=>d[k]),dans=b.closest('#sheet')?'#sheet ':'main ';
  if(d.t){if(foc&&foc!==d.t){foc=''}ouvrir('t',d.t)}else if(d.v)voir(d.v);else if(d.c){sous=d.c;document.querySelectorAll('.cols button').forEach(x=>x.setAttribute('aria-pressed',x===b));placer(1)}else if(d.l)ouvrir('l',d.l);else if(d.b)ouvrir('b',d.b);else if(act==='profil')ouvrir('profil');
- else if(d.p||act==='add'){const t=act?best(S.lv):M[d.p];if(!t)return;change(s=>{s.lv[t.id]=(s.lv[t.id]||0)+1;delete s.no[t.id];foc=''},D.open?null:nom(t)+' ajouté');vib();if(act)scrollTo({top:0})}
- else if(d.m)change(s=>{if(--s.lv[d.m]<1)delete s.lv[d.m]});
+ else if(d.p||act==='add'){const t=act?best(S.lv):M[d.p];if(!t)return;change(s=>{s.lv[t.id]=(s.lv[t.id]||0)+1;s.sp=Math.max(0,s.sp-t.c);delete s.no[t.id];foc=''},D.open?null:nom(t)+' ajouté');vib();if(act)scrollTo({top:0})}
+ else if(d.m)change(s=>{s.sp+=M[d.m].c;if(--s.lv[d.m]<1)delete s.lv[d.m]});
  else if(act==='skip'){const t=best(S.lv);if(t)change(s=>{s.no[t.id]=1},nom(t)+' mis de côté')}
  else if(d.u)change(s=>{delete s.no[d.u]});
  else if(d.k){const o=B.find(x=>x.id===d.k),v=!S.bo[d.k];change(s=>{if(v)s.bo[d.k]=1;else delete s.bo[d.k]},v?o.nm+' vaincu':null);if(v)vib()}
  else if(d.s)change(s=>{s.st=d.s});
+ else if(d.y)change(s=>{s.sp=Math.min(99,Math.max(0,s.sp+ +d.y))});
  else if(d.x)change(s=>{s.xp=Math.min(400,Math.max(1,s.xp+ +d.x))});
  else if(d.g){tab=d.g;sous=ONG.find(x=>x[0]===tab)[2][0];q='';mine=false;foc='';render();const h=document.querySelector('.top').offsetHeight;if(scrollY>h)scrollTo(0,h)}
  else if(act==='mine'){mine=!mine;render();if(!mine)scrollTo(0,0)}
- else if(act==='reset')change(s=>{s.lv={};s.no={}},'Talents remis à zéro');
+ else if(act==='reset')change(s=>{s.sp=Math.min(99,s.sp+total(s.lv));s.lv={};s.no={}},'Talents remis à zéro');
  else if(act==='copy'){const c=btoa(JSON.stringify(S));$('code').value=c;(navigator.clipboard?.writeText(c)||Promise.reject()).then(()=>toast('Code copié'),()=>{$('code').select();toast('Sélectionne le code et copie-le')})}
  else if(act==='rest'){let o;try{o=JSON.parse(atob($('code').value.trim()));if(!o||!o.lv||typeof o.lv!=='object')throw 0}catch(x){return toast("Ce code n'est pas valide")}change(s=>Object.assign(s,clean(o)),'Progression restaurée')}
  if(ref&&!b.isConnected){const n=document.querySelector(`${dans}[data-${ref}="${d[ref]}"]`);if(n&&!n.disabled)n.focus({preventScroll:true})}});
