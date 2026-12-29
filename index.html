@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guide Wukong</title>
+<meta name="description" content="Conseiller d'étincelles pour Black Myth: Wukong">
+<meta name="theme-color" content="#8f1518">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Philosopher:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0c0d);--ink:light-dark(#231314,#f7ebe8);--mut:light-dark(#6d5557,#c9aeab);--line:light-dark(#e6d9d9,#432628);--soft:light-dark(#f8eeee,#2a1517);--red:#8f1518;--gold:#f2c14e;--blue:light-dark(#1d4e9e,#8fb7ff);--eo:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:30px}p{margin:0;max-width:65ch}
+.band{padding:32px max(5vw,16px)}.in{max-width:1000px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation;transition:transform 160ms var(--eo)}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--red);color:#fff;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.hero h1{font-size:20px;opacity:.92}
+.next{margin-top:18px}.next h2{font-size:clamp(36px,10vw,52px);margin:4px 0 8px}
+.next p{font-size:18px}.where{font-weight:700;color:var(--gold)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go{background:var(--gold);color:#2b1204;font-weight:800;padding:0 20px;flex:1 1 200px;min-height:52px;font-size:18px}
+.gh{background:#ffffff1f;color:#fff;padding:0 16px;font-weight:700}
+.gh:disabled{opacity:.4}
+.staff{margin:30px 0 34px;position:relative;height:18px;border-radius:9px;background:#5b0b0e;border:2px solid #4a0709}
+.staff i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:linear-gradient(#ffe39a,#f2c14e 45%,#b97d1c);transition:width 300ms var(--eo)}
+.staff::before,.staff::after{content:"";position:absolute;z-index:1;top:-7px;width:20px;height:28px;border-radius:5px;background:linear-gradient(#ffe9b0,#e0a834 50%,#94600f)}
+.staff::before{left:-4px}.staff::after{right:-4px}
+.staff b{position:absolute;top:20px;transform:translateX(-50%);font-size:14px;line-height:1.15;text-align:center;white-space:nowrap;font-weight:500}
+.staff b::before{content:"";display:block;width:2px;height:9px;background:#fff;margin:0 auto 2px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.use{background:#6f0d10;border-radius:12px;padding:12px 14px;margin-top:14px}.use strong{color:var(--gold)}.next .use p{font-size:17px}
+.upd{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:700;text-underline-offset:4px}
+.lab{margin-top:12px;font-weight:700}
+</style>
+<header class="hero band"><div class="in">
+<h1>Conseiller d'étincelles</h1>
+<div class="next" id="next" aria-live="polite"></div>
+<a class="upd" href="#talents">Mettre à jour ce que j'ai appris</a>
+<p class="lab num" id="slab"></p>
+<div class="staff" id="staff"></div>
+</div></header>
+<style>
+.set{background:var(--soft)}.set .in{display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{background:var(--bg);border:1.5px solid var(--line);padding:0 15px;font-weight:700}
+.chips [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lv{display:flex;align-items:center;gap:12px;font-weight:700}
+.lv input{width:84px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-weight:800}
+.hint{color:var(--mut);font-size:15px}
+#plan{list-style:none;margin:16px 0 0;padding:0}
+#plan li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+#plan .n{font:700 26px Philosopher,serif;color:light-dark(#8f1518,#f2c14e)}
+#plan strong{font-size:18px}#plan em{display:block;font-style:normal;color:var(--blue);font-weight:700}
+</style>
+<section class="set band"><div class="in">
+<div><strong>Mon besoin du moment</strong><div class="chips" id="styles"></div></div>
+<label class="lv" for="lvl">Niveau du personnage <input id="lvl" type="number" inputmode="numeric" min="1" max="400"></label>
+<p class="hint">Mets ton vrai niveau : certains talents ne s'ouvrent qu'aux niveaux 15, 20, 30, 45 et 60.</p>
+</div></section>
+<section class="band"><div class="in"><h2>Tes prochaines étincelles</h2><ol id="plan"></ol></div></section>
+<style>
+.heal{background:#1b3f86;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin:20px 0}
+.steps svg{display:block;width:100%;height:74px;margin-bottom:8px}.steps h3{font-size:21px;margin-bottom:4px}
+.heal .warn{background:#12305f;padding:14px 16px;border-radius:12px;max-width:none}
+</style>
+<section class="heal band"><div class="in"><h2>Se soigner avec Exaltation</h2>
+<div class="steps">
+<div><svg viewBox="0 0 200 74" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M14 60Q34 8 62 28"/><path d="M62 60Q82 8 110 28"/><path d="M110 60Q130 8 158 28"/></g></svg><h3>Remplis la jauge</h3><p>Enchaîne des attaques légères (Carré). L'anneau autour de la posture, en bas à droite, se remplit.</p></div>
+<div><svg viewBox="0 0 200 74" aria-hidden="true"><circle cx="40" cy="37" r="27" fill="none" stroke="#f2c14e" stroke-width="6"/><circle cx="62" cy="56" r="10" fill="#f2c14e"/></svg><h3>Attends le point</h3><p>Un anneau complet donne un point de concentration, affiché par la petite pastille à côté de l'icône.</p></div>
+<div><svg viewBox="0 0 200 74" aria-hidden="true"><path d="M40 10L68 60H12Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M106 16v42M85 37h42" stroke="#f2c14e" stroke-width="10" stroke-linecap="round"/></svg><h3>Appuie sur Triangle</h3><p>Le point est consommé et le soin part dès l'appui. D'après les joueurs, pas besoin de toucher l'ennemi.</p></div>
+</div>
+<p class="warn"><strong>Si tu ne vois aucun soin :</strong> tu as sans doute chargé Triangle sans point déjà en réserve. Le gain reste faible, et tous les joueurs ne constatent pas le même comportement. Vois-le comme un bonus : la gourde (R1) reste ton vrai soin.</p>
+</div></section>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#q{flex:1 1 220px;height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px}
+#list h3{font-size:22px;margin:26px 0 4px}
+.t{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.t p{color:var(--mut);font-size:16px}.t small{font-size:14px;color:var(--blue);font-weight:700;display:block}
+.st{display:flex;align-items:center;gap:4px}.st button{width:44px;background:var(--soft);font-weight:800;font-size:20px}.st button:disabled{opacity:.3}
+.st span{min-width:40px;text-align:center;font-weight:800}.t.on strong{color:light-dark(#8f1518,#f2c14e)}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:700;cursor:pointer}summary::after{content:'+';font-size:20px}details[open]>summary::after{content:'−'}details p{color:var(--ink)!important;padding-bottom:8px}
+.pl[aria-pressed=true]{background:var(--red);color:#fff}
+.pl{background:var(--soft);padding:0 16px;font-weight:700}.pl:disabled{opacity:.4}
+</style>
+<main class="band" id="talents"><div class="in"><h2>Mes talents</h2><p class="num" id="tot" style="margin-top:6px"></p>
+<div class="tools"><input id="q" type="search" placeholder="Chercher un talent" aria-label="Chercher un talent"><button class="pl" id="mine" aria-pressed="false">Seulement mes talents</button><button class="pl" id="undo">Annuler</button><button class="pl" id="reset">Tout remettre à zéro</button></div>
+<div id="list"></div>
+<p class="hint" style="margin-top:28px">Les noms suivis de * sont traduits de l'anglais et peuvent différer dans ton jeu. Coûts et prérequis viennent des wikis anglophones ; l'ordre conseillé est un avis, pas une règle. Les sorts d'Altération, de Fil et les transformations ne sont pas encore couverts. La réattribution des étincelles est gratuite aux sanctuaires. Guide de fan, sans lien avec Game Science.</p>
+</div></main>
+<style>.save{background:var(--soft);padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+#code{width:100%;min-height:84px;margin:14px 0 10px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:16px/1.4 ui-monospace,monospace;resize:vertical}
+.save .pl{background:var(--bg);border:1.5px solid var(--line)}.save div div{display:flex;flex-wrap:wrap;gap:10px}#msg{margin-top:10px;font-weight:700}</style>
+<section class="save band"><div class="in"><h2>Sauvegarde</h2><p style="margin-top:6px">Ta progression reste sur ce téléphone, même hors connexion. Pour en changer, copie ton code ici et restaure-le sur l'autre.</p>
+<textarea id="code" aria-label="Code de sauvegarde" placeholder="Colle un code ici pour le restaurer" autocomplete="off" spellcheck="false"></textarea>
+<div><button class="pl" id="copy">Copier mon code</button><button class="pl" id="rest">Restaurer ce code</button></div><p id="msg" role="status"></p></div></section>
+<script>{
+// id, groupe, nom (* = traduit), coût, max, max conseillé, priorité, baisse par niveau, styles, prérequis, effet, pourquoi
+const G={e:'Fondamentaux, Endurance',a:'Fondamentaux, Arts martiaux',v:'Fondamentaux, Survie',b:'Postures, Base',f:"Postures, Écrasement",p:'Postures, Pilier',t:"Postures, Estocade",i:'Mysticisme, Immobiliser'},STF='bfpt';
+const T=[
+['endu','e','Résistance*',1,2,1,20,8,'e',{},'Le sprint coûte moins d\'endurance.'],
+['agil','e','Agilité simiesque',1,2,2,74,13,'e',{},"L'esquive coûte moins d'endurance.","L'esquive est ta défense principale : tu esquiveras plus et il te restera de quoi riposter."],
+['evig','e','Vigueur perpétuelle*',1,1,1,30,0,'e',{a:['endu']},"L'endurance revient un peu plus vite quand elle est vide."],
+['habi','e','Esquive habile',1,1,1,50,0,'e',{a:['agil']},'La première esquive est plus agile.',"Ta première esquive devient plus souple, celle qui te sauve sur l'ouverture d'un boss."],
+['sang','e','Sang-froid',2,1,1,71,0,'eo',{a:['evig','agil']},"Esquiver n'interrompt plus le combo léger.","Tu gardes ton combo même en esquivant, donc tu atteins bien plus souvent le dernier coup, le plus puissant."],
+['leger','e','Poids plume*',1,1,1,14,0,'',{a:['sang']},"Le saut coûte beaucoup moins d'endurance."],
+['auda','e','Geste audacieux*',1,2,2,57,8,'eo',{a:['sang']},"L'esquive parfaite donne plus de concentration.","Chaque esquive parfaite remplit davantage ta jauge, donc plus d'attaques lourdes et plus de soins Exaltation."],
+['souf','e','Souffle maîtrisé*',1,2,2,40,8,'e',{a:['leger']},"L'endurance revient bien plus vite au-dessus de la moitié de la vie."],
+['ombre','e','Ombre éphémère*',1,1,1,40,0,'s',{a:['auda']},'Brève réduction des dégâts après une esquive parfaite.'],
+['mirage','e','Mirage vengeur*',2,1,1,34,0,'o',{a:['ombre']},"L'esquive parfaite laisse une illusion qui explose."],
+['vif','a','Vif assaut',1,2,1,42,14,'o',{},'Le premier coup léger porte de plus loin.',"Tu recolles un boss qui recule sans gâcher ton ouverture. C'est aussi la porte vers les finitions."],
+['fini','a','Finition aisée*',1,1,1,62,0,'os',{a:['vif']},'Le deuxième coup du combo léger donne plus de concentration.','La jauge monte plus vite dès le deuxième coup, même quand tu ne peux pas finir ton combo.'],
+['plon','a','Coup plongeant',1,1,1,30,0,'o',{a:['fini']},'Le premier coup léger fait plus de dégâts après une course.'],
+['delu','a','Châtiment diluvien',2,1,1,46,0,'o',{a:['plon']},'Le dernier coup du combo léger inflige des dégâts de zone.'],
+['robu','a','Robuste*',1,1,1,46,0,'s',{a:['delu']},'Dégâts subis réduits pendant le dernier coup du combo léger.'],
+['cach','a','Force cachée*',2,1,1,28,0,'o',{a:['robu']},'Dernier coup possible, plus faible, sans endurance.'],
+['tour','a','Bâton tournoyant mobile',1,1,1,24,0,'',{},'Avance en faisant tournoyer le bâton et dévie les projectiles.'],
+['fente','a','Fente intrépide*',1,1,1,20,0,'o',{a:['tour']},'Triangle pendant le tournoiement mobile bouscule les ennemis.'],
+['lueur','a',"Lueur d'espoir*",2,1,1,14,0,'',{a:['tour','fini']},'Bloquer des projectiles donne plus de concentration.'],
+['grac','a','Tourbillon gracieux*',1,1,1,12,0,'',{a:['lueur']},"Le tournoiement coûte moins d'endurance."],
+['rota','a','Rotation concentrée*',1,1,1,14,0,'',{a:['grac']},'Le tournoiement mobile donne beaucoup plus de concentration.'],
+['cons','v','Constitution robuste',1,6,6,63,6,'s',{},'Augmente la vie maximale.','Plus de vie pardonne une erreur de plus, utile tant que tu apprends les attaques des boss.'],
+['vigu','v','Vigueur galopante',1,6,6,59,6,'e',{},"Augmente l'endurance maximale.","Un coup de plus ou une esquive de plus avant d'être à sec."],
+['inte','v','Intensification courroucée',1,6,6,50,5,'o',{l:15},'Augmente les chances de coup critique.'],
+['fleau','v','Atténuation des fléaux*',1,6,1,16,8,'s',{l:15},'Les altérations (feu, froid, poison, foudre) durent moins longtemps.'],
+['peau','v','Peau dure',2,6,6,52,5,'s',{l:30},'Augmente la défense.'],
+['eveil','v','Éveil spirituel*',2,6,6,44,6,'m',{l:30},'Augmente le mana maximal.'],
+['elan','v','Élan déferlant*',2,6,6,56,5,'o',{l:45},"Augmente l'attaque."],
+['prof','v','Respiration profonde*',2,6,4,44,7,'e',{l:45},"L'endurance revient plus vite."],
+['puis','v','Puissance courroucée',2,6,6,54,5,'o',{l:60},'Augmente les dégâts critiques.'],
+['endf','v','Résistance aux fléaux*',2,6,1,16,8,'s',{l:60},'Augmente la résistance aux altérations.'],
+['exal','b','Exaltation',1,3,3,60,7,'s',{},'Rend un peu de vie par point de concentration consommé.','Chaque attaque lourde te soigne un peu plus, sans toucher à la gourde.'],
+['inst','b','Instinct*',1,3,2,44,8,'e',{s:3},"Les attaques lourdes chargées coûtent moins d'endurance."],
+['poly','b','Polyvalence*',1,3,3,54,7,'o',{s:3},'Les lourdes placées dans un combo léger font plus de dégâts.','Elle renforce les lourdes que tu places dans un combo, donc aussi ton contre.'],
+['mouv','b','Mouvements vifs',1,4,3,46,8,'o',{s:10},'Les postures se chargent plus vite.'],
+['seco','b','Dégâts secondaires*',2,2,2,55,8,'o',{s:3},"Dégâts supplémentaires selon la vie restante de l'ennemi.","Tes lourdes entament davantage les boss qui ont encore beaucoup de vie."],
+['effo','b','Effort*',2,1,1,24,0,'o',{s:20},'Lourdes de combo possibles sans point, mais affaiblies.'],
+['forc','f','Force déchaînée',1,1,1,44,0,'eo',{},'Permet de courir en chargeant.',"Tu charges ta lourde tout en restant mobile, pratique avant d'engager."],
+['cont','f','Contre-courant résolu',1,1,1,78,0,'os',{},"Triangle dans un combo léger, avec un point : une frappe qui annule l'attaque ennemie si elle est bien placée.","C'est ce qui se rapproche le plus d'une parade : Triangle pendant ton combo, juste quand le boss frappe, et tu ne subis rien."],
+['rafa','f','Rafale tourbillonnante',1,1,1,48,0,'o',{s:3,a:['cont']},'Après un contre réussi, le combo léger reprend au troisième coup.'],
+['ciel','f','Frappe du ciel*',1,1,1,64,0,'o',{s:3,a:['cont']},'Après une frappe résolue, une deuxième lourde plonge du ciel.','Tu enchaînes une grosse frappe après ton contre et consommes un second point, donc un second soin.'],
+['regn','f','Revigoration*',1,1,1,67,0,'os',{s:10,a:['ciel','rafa']},'Une frappe résolue réussie rend beaucoup de concentration.','Un contre réussi te rembourse presque : le cycle contre, lourde, soin devient bien plus fréquent.'],
+['avan','f','Position avantageuse*',2,1,1,50,0,'o',{s:10,a:['ciel']},'La frappe du ciel gagne en dégâts selon les points accumulés.'],
+['fer','f','Résolution de fer*',1,2,1,36,10,'s',{s:3,a:['forc']},'Moins de dégâts subis pendant une lourde chargée.'],
+['ecra','f','Force écrasante*',1,2,2,44,8,'o',{s:10,a:['fer']},"Les lourdes chargées d'écrasement font plus de dégâts."],
+['paix','f','La paix du péril',2,1,1,42,0,'e',{s:20,a:['ecra']},"L'esquive parfaite conserve la concentration en cours de charge."],
+['pili','p','Posture de pilier',1,1,1,34,0,'',{s:5},'Maintiens Triangle pour grimper sur le bâton, hors des attaques au sol.'],
+['acie',"p","Pilier d'acier*",1,2,1,14,6,'',{s:5,a:['pili']},"Rester perché coûte moins d'endurance."],
+['bala','p','Vent balayant',1,1,1,30,0,'o',{s:5,a:['pili']},'Triangle dans un combo léger : coup tournoyant aérien, idéal contre les groupes.'],
+['bene','p','Bénédiction du vent*',1,1,1,18,0,'s',{s:5,a:['bala']},'Moins de dégâts subis pendant Vent balayant.'],
+['perc','p','Pause céleste*',1,1,1,12,0,'s',{s:10,a:['acie']},'Boire à la gourde en étant perché, avec 3 points ou plus.'],
+['bara','p','Vent tourbillonnant*',1,1,1,18,0,'o',{s:10,a:['bala']},'Série de coups rapides après Vent balayant.'],
+['mont','p','Montagne dressée*',2,1,1,10,0,'',{s:10,a:['acie']},'Tu ne tombes plus du bâton.'],
+['effv','p','Vent dévastateur*',2,1,1,14,0,'o',{s:20,a:['bara']},'Dépense tous les points pour des dégâts bonus.'],
+['esto','t',"Posture d'estocade",1,1,1,36,0,'o',{l:20},'Maintiens puis relâche Triangle pour une estocade à longue portée.'],
+['empr','t','Force empruntée*',1,2,1,18,6,'e',{l:20,a:['esto']},"Toucher un ennemi rend plus d'endurance."],
+['defo','t','Défense offensive',1,1,1,34,0,'e',{l:20,a:['esto']},"Triangle après un coup léger : bond en arrière, puis fente avec un point."],
+['rafe','t','Estocades en rafale*',2,1,1,24,0,'o',{l:20,a:['esto']},'Maintiens Carré après une lourde pour une rafale de coups.'],
+['casc','t','Cascade*',1,1,1,18,0,'o',{l:20,s:10,a:['rafe']},'Chaque coup de la rafale augmente les chances de critique.'],
+['adap','t','Adaptabilité*',1,1,1,14,0,'',{l:20,s:10,a:['rafe']},'Bond en arrière possible après la rafale.'],
+['impl','t','Implacable*',1,1,1,18,0,'o',{l:20,s:10,a:['esto']},'Plus de dégâts chargés sur un ennemi déséquilibré.'],
+['chan','t','Coup de chance*',1,1,1,24,0,'s',{l:20,s:10,a:['defo']},'Brève invincibilité sur la fente après un bond réussi.'],
+['dans','t','Danse mortelle',2,1,1,20,0,'o',{l:20,s:20,a:['esto']},"Avec 4 points, estocade automatique après une esquive."],
+['flux','t','Flux et reflux*',2,1,1,18,0,'e',{l:20,s:20,a:['chan']},"Plus de coût d'endurance un court instant après un bond réussi."],
+['cras','i','Crash',1,0,2,46,14,'mo',{},"Plus de dégâts sur un ennemi immobilisé."],
+['stag','i','Stagnation*',1,0,2,45,12,'m',{},"Frapper un ennemi immobilisé allonge la prochaine immobilisation.","Contre un boss long, chaque immobilisation dure un peu plus que la précédente."],
+['evan','i','Évanescence',1,0,1,40,0,'mo',{},"Immobiliser pile pendant son attaque dure plus longtemps et augmente les dégâts subis."],
+['proi','i','Proie facile*',1,0,1,20,0,'m',{},'Ton premier coup léger porte de plus loin sur un ennemi immobilisé.'],
+['ecla','i','Éclats spirituels',2,0,1,47,0,'m',{},"Rend du mana quand tu brises l'immobilisation.","Le mana est rare au début : un sort en partie remboursé, c'est un lancer de plus par combat."],
+['chai','i','Chaîne ininterrompue*',2,0,1,30,0,'m',{},"Lancer Immobiliser n'interrompt plus le combo léger."],
+['temp','i','Pacte du temps*',2,0,1,22,0,'m',{},"Immobilise bien plus longtemps contre du mana en plus."]
+].map(([id,g,nm,c,mx,am,p,d,s,r,fx,why])=>({id,g,nm,c,mx:mx||6,unk:!mx,am,p,d,s,r,fx,why}));
+const H={
+endu:"Utile pour traverser une zone ou rejoindre un boss qui recule. En combat, tu marches plus que tu ne cours : ce n'est pas prioritaire.",
+agil:"Rien à activer. Tu peux esquiver une fois de plus avant d'être à sec : sers-t'en pour sortir d'un long enchaînement, pas pour marteler Rond.",
+evig:"Rien à activer. Si ta barre jaune se vide, recule et ne touche plus à rien une seconde : elle repart un peu plus vite.",
+habi:"Rien à activer. Elle améliore la première esquive d'une série. Laisse un petit temps entre deux esquives pour en profiter à chaque fois.",
+sang:"Commence ton combo (Carré), esquive si le boss frappe, puis reprends Carré aussitôt : tu continues là où tu en étais au lieu de repartir au premier coup.",
+leger:"Rien à activer. Utile seulement si tu sautes beaucoup, donc rarement en combat.",
+auda:"Esquive au tout dernier moment. Si une image de toi reste sur place, l'esquive est parfaite et ta jauge de concentration monte davantage.",
+souf:"Rien à activer, mais ça ne marche qu'au-dessus de la moitié de ta vie. Soigne-toi donc un peu plus tôt que d'habitude.",
+ombre:"Après une esquive parfaite, tu encaisses mieux pendant un court instant : profites-en pour riposter sans attendre.",
+mirage:"Réussis une esquive parfaite collé à l'ennemi : l'image laissée derrière toi explose et le blesse.",
+vif:"À mi-distance, appuie sur Carré au lieu de courir : ton premier coup t'amène sur la cible. Parfait quand le boss vient de reculer.",
+fini:"Place au moins deux coups légers à chaque ouverture : c'est le deuxième qui remplit mieux la jauge. Deux coups, tu recules, tu recommences.",
+plon:"Cours vers l'ennemi, puis Carré. À utiliser pour ouvrir le combat ou revenir au contact après un recul.",
+delu:"Touche avec les quatre premiers coups du combo léger, à six reprises au total, puis termine le combo : le dernier coup frappe tout autour.",
+robu:"Quand tu lances le dernier coup du combo léger, va au bout : tu encaisses mieux pendant l'animation.",
+cach:"Même à court d'endurance, tu peux finir ton combo. Seulement si le boss est au sol, car tu ne pourras pas esquiver derrière.",
+tour:"Maintiens L1 et avance. Sert à approcher un archer ou un lanceur de projectiles. Ne compte pas dessus contre un coup de mêlée.",
+fente:"Pendant le tournoiement en mouvement (L1), appuie sur Triangle pour foncer et bousculer la cible.",
+lueur:"Pare des projectiles avec L1 : chacun remplit un peu ta jauge avant d'aller au contact.",
+grac:"Rien à activer : tu peux garder L1 maintenu plus longtemps.",
+rota:"Touche l'ennemi avec le tournoiement en mouvement pour remplir ta jauge.",
+cons:"Rien à activer. Tu survis à un coup de plus : sers-t'en pour observer le boss, pas pour échanger des coups.",
+vigu:"Rien à activer. Garde cette marge pour une esquive, pas pour un coup supplémentaire.",
+inte:"Rien à activer. Plus tu donnes de coups, plus elle est rentable : elle va bien avec les longs combos.",
+fleau:"Rien à activer. À prendre avant une zone qui empoisonne, brûle ou gèle, puis à retirer au sanctuaire.",
+peau:"Rien à activer. Moins de dégâts sur chaque coup reçu.",
+eveil:"Rien à activer. Utile quand il te manque un lancer de sort par combat.",
+elan:"Rien à activer. Tous tes coups de bâton font plus mal.",
+prof:"Rien à activer. Ton endurance revient plus vite dès que tu arrêtes de frapper ou d'esquiver.",
+puis:"Rien à activer. À prendre après avoir monté tes chances de critique, sinon l'effet se voit peu.",
+endf:"Rien à activer. Les altérations mettent plus de temps à se déclencher.",
+exal:"Attends d'avoir un point complet, puis Triangle : le soin part dès l'appui. Avec deux points en réserve, tu récupères davantage. Sans point, rien.",
+inst:"Utile si tu maintiens souvent Triangle. Garde malgré tout une esquive en réserve avant de charger.",
+poly:"Carré, puis Triangle avec un point : c'est cette lourde de combo qui gagne en dégâts, pas celle que tu charges.",
+mouv:"Maintiens Triangle : la jauge monte plus vite. Une courte ouverture du boss suffit alors à gagner un point.",
+seco:"Dépense tes points tôt dans le combat, quand le boss a encore beaucoup de vie. C'est là que le bonus est le plus fort.",
+effo:"Carré puis Triangle, même sans point. À garder pour dépanner, les dégâts sont très réduits.",
+forc:"Maintiens Triangle et déplace-toi en courant : charge en restant hors de portée, puis relâche quand le boss a fini son attaque.",
+cont:"1. Aie au moins un point. 2. Donne un ou deux coups légers. 3. Quand le coup du boss arrive sur toi, appuie sur Triangle. Trop tôt ou trop tard, tu prends le coup. Entraîne-toi sur un ennemi lent.",
+rafa:"Juste après un contre réussi, enchaîne Carré : tu démarres au troisième coup, donc le dernier, le plus fort, arrive vite.",
+ciel:"Carré, Triangle (la frappe touche), puis Triangle à nouveau. Il faut deux points : un pour chaque lourde.",
+regn:"Rien de plus à faire que réussir ta frappe Carré puis Triangle : si elle touche, la jauge se remplit fortement et tu peux vite recommencer.",
+avan:"Accumule plusieurs points, réussis ton contre, puis Triangle : plus tu as de points, plus la frappe du ciel fait mal.",
+fer:"Maintiens Triangle face à un coup faible : tu l'encaisses mieux et ta lourde part quand même. À éviter contre les gros coups.",
+ecra:"Charge à fond avant de relâcher, idéalement sur un boss au sol ou immobilisé.",
+paix:"Pendant que tu maintiens Triangle, esquive au dernier moment : tu gardes la concentration déjà accumulée.",
+pili:"Choisis la posture avec la croix directionnelle, puis maintiens Triangle : tu montes sur le bâton. Bon contre les attaques au ras du sol, risqué contre un boss qui saute.",
+acie:"Rien à activer : tu restes perché plus longtemps.",
+bala:"En posture de pilier, avec un point : Carré puis Triangle. À sortir quand plusieurs ennemis t'entourent.",
+bene:"Rien à activer : tu encaisses mieux pendant Vent balayant, donc tu peux le lancer au milieu d'un groupe.",
+perc:"Avec trois points ou plus, maintiens Triangle pour grimper, puis R1 : tu bois en hauteur.",
+bara:"Après un Vent balayant qui touche, appuie encore sur Triangle avec un point pour prolonger.",
+mont:"Rien à activer : si l'endurance s'épuise en haut du bâton, tu frappes au lieu de tomber.",
+effv:"Accumule tes points, puis enchaîne Vent balayant et Vent tourbillonnant : toute la réserve part d'un coup.",
+esto:"Choisis la posture avec la croix directionnelle, maintiens Triangle à distance, puis relâche quand le boss s'arrête.",
+empr:"En posture d'estocade, frappe : chaque coup qui touche te rend de l'endurance.",
+defo:"En estocade : Carré puis Triangle pour bondir en arrière au moment où le boss frappe, puis Triangle avec un point pour revenir dessus.",
+rafe:"Après une lourde chargée ou un bond en arrière, maintiens Carré. Seulement sur une grande ouverture.",
+casc:"Laisse la rafale aller au bout : le bonus de critique grandit à chaque coup.",
+adap:"À la fin de la rafale, Triangle pour bondir en arrière et te mettre à l'abri.",
+impl:"Garde ta lourde chargée pour un ennemi qui trébuche ou vient d'être repoussé.",
+chan:"Fais ton bond en arrière pile sur l'attaque du boss, puis Triangle : tu traverses le coup suivant.",
+dans:"Garde quatre points, puis esquive : l'estocade part toute seule. Attention, elle dépense tes points et des joueurs signalent qu'elle ne déclenche pas le soin d'Exaltation.",
+flux:"Après un bond en arrière bien placé, frappe librement un court instant sans dépenser d'endurance.",
+cras:"Lance Immobilisation quand tu as déjà un point, puis place ta plus grosse lourde sur l'ennemi figé. C'est le premier gros coup qui compte.",
+stag:"Sur un ennemi figé, donne quelques coups légers (jusqu'à cinq comptent) : la prochaine immobilisation durera un peu plus.",
+evan:"N'immobilise plus au calme : attends que le boss lance son attaque et lance le sort à cet instant.",
+proi:"Immobilise de loin, puis Carré : tu te retrouves tout de suite au contact.",
+ecla:"Ne laisse pas le sort se terminer seul : frappe assez fort pour briser l'immobilisation, et tu récupères du mana.",
+chai:"Lance Immobilisation au milieu de ton combo, puis continue Carré : tu arrives au dernier coup sur une cible figée.",
+temp:"À prendre pour les boss où tu veux une longue fenêtre : charge une lourde à fond, voire bois une gorgée."
+};
+const seen=new Set();
+const how=(t,k)=>`<details data-h="${k+t.id}" ${seen.has(k+t.id)?'open':''}><summary>Comment l'utiliser</summary><p>${H[t.id]}</p></details>`;
+const M=Object.fromEntries(T.map(t=>[t.id,t])),$=i=>document.getElementById(i);
+const ST=[['q','Équilibré'],['s','Survivre'],['o','Plus de dégâts'],['e',"Plus d'endurance"],['m','Mieux immobiliser']];
+const PAL=[[3,'2e point'],[10,'3e point'],[20,'4e point']];
+const K='guide-wukong';
+const START={lv:{cons:1,cont:1,cras:1,exal:2},no:{},st:'q',xp:10,ts:0};
+let mine=false,S,hist=[];
+const clean=o=>{const r={lv:{},no:{},st:ST.some(x=>x[0]===o?.st)?o.st:'q',xp:Math.min(400,Math.max(1,o?.xp|0||1)),ts:+o?.ts||0};for(const t of T){const n=Math.min(t.mx,Math.max(0,o?.lv?.[t.id]|0));if(n)r.lv[t.id]=n;if(o?.no?.[t.id])r.no[t.id]=1}return r};
+try{S=clean(JSON.parse(localStorage.getItem(K))||START)}catch(e){S=clean(START)}
+const staff=lv=>T.reduce((n,t)=>n+(STF.includes(t.g)?(lv[t.id]||0)*t.c:0),0);
+const total=lv=>T.reduce((n,t)=>n+(lv[t.id]||0)*t.c,0);
+const open=(t,lv)=>(!t.r.a||t.r.a.some(x=>lv[x]))&&(!t.r.s||staff(lv)>=t.r.s)&&(!t.r.l||S.xp>=t.r.l);
+const best=lv=>{const sf=staff(lv),thr=PAL.find(x=>x[0]>sf);let b=null;
+ for(const t of T){const n=lv[t.id]||0;if(n>=t.am||S.no[t.id]||!open(t,lv))continue;
+  let v=t.p-t.d*n+(S.st!=='q'&&t.s.includes(S.st)?22:0);
+  if(STF.includes(t.g)&&thr)v+=thr[0]===3?25:thr[0]-sf<=3?14:4;
+  if(!b||v>b.v)b={t,v}}
+ return b&&b.t};
+const passes=(lv,t)=>{const a=staff(lv),b=a+(STF.includes(t.g)?t.c:0);return PAL.find(x=>x[0]>a&&x[0]<=b)};
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const name=t=>t.nm;
+const tag=(t,n)=>t.mx>1?` niveau ${n}`:'';
+function render(){
+ const lv=S.lv,t=best(lv),sf=staff(lv);
+ $('next').innerHTML=t?`<p class="where">${G[t.g]}, ${pl(t.c,'étincelle')}</p><h2>${name(t)}${tag(t,(lv[t.id]||0)+1)}</h2><p>${t.why||t.fx}</p><div class="use"><strong>Comment t'en servir</strong><p>${H[t.id]}</p></div>${passes(lv,t)?`<p class="where" style="margin-top:8px">Avec elle, tu débloques ton ${passes(lv,t)[1]} de concentration.</p>`:''}<div class="act"><button class="go" id="add">Je l'ai ajoutée</button><button class="gh" id="skip">Verrouillée chez moi</button><button class="gh" id="back" ${hist.length?'':'disabled'}>Annuler</button></div>`
+ :`<h2>Rien à conseiller</h2><p>Tous les talents accessibles sont pris. Mets ton niveau à jour ci-dessous.</p><div class="act"><button class="gh" id="back" ${hist.length?'':'disabled'}>Annuler</button></div>`;
+ const nx=PAL.find(x=>x[0]>sf);
+ $('slab').textContent=pl(sf,'étincelle')+' en postures'+(nx?`, encore ${nx[0]-sf} pour le ${nx[1]} de concentration`:', les 4 points sont débloqués');
+ $('staff').innerHTML=`<i style="width:${Math.min(100,sf/22*100)}%"></i>`+PAL.map(x=>`<b style="left:${x[0]/22*100}%">${x[0]}<br>${x[1]}</b>`).join('');
+ $('styles').innerHTML=ST.map(x=>`<button data-s="${x[0]}" aria-pressed="${S.st===x[0]}">${x[1]}</button>`).join('');
+ if(document.activeElement!==$('lvl'))$('lvl').value=S.xp;
+ let sim={...lv},c=0,h='';
+ for(let k=0;k<8;k++){const u=best(sim);if(!u)break;const ps=passes(sim,u);sim[u.id]=(sim[u.id]||0)+1;c+=u.c;
+  h+=`<li><span class="n">${k+1}</span><span><strong>${name(u)}${tag(u,sim[u.id])}</strong><br>${u.fx}${how(u,'p'+k)}${ps?`<em>Débloque le ${ps[1]} de concentration</em>`:''}</span><span class="num">${u.c>1?'2 étinc.':'1 étinc.'}</span></li>`}
+ $('plan').innerHTML=h;list();
+ $('undo').disabled=!hist.length;
+ $('tot').textContent=pl(total(lv),'étincelle')+(total(lv)>1?' dépensées':' dépensée')+'. Touche + ou − pour refléter ce que tu as dans le jeu.';
+}
+const nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function need(t){const o=[],lv=S.lv;if(t.r.l&&S.xp<t.r.l)o.push('niveau '+t.r.l);if(t.r.s&&staff(lv)<t.r.s)o.push(t.r.s+' étincelles en postures');if(t.r.a&&!t.r.a.some(x=>lv[x]))o.push(t.r.a.map(x=>M[x].nm.replace('*','')).join(' ou '));return o.join(', ')}
+function list(){const q=nrm($('q').value.trim());let h='';
+ for(const g in G){const L=T.filter(t=>t.g===g&&(!mine||S.lv[t.id])&&(!q||nrm(t.nm+' '+t.fx+' '+G[g]).includes(q)));if(!L.length)continue;
+  h+=`<h3>${G[g]}</h3>`+L.map(t=>{const n=S.lv[t.id]||0,w=need(t);return `<div class="t ${n?'on':''}"><div><strong>${name(t)}</strong><p>${t.fx}</p>${how(t,'l')}${w&&!n?`<small>Il faut : ${w}</small>`:''}${S.no[t.id]?`<small>Noté verrouillé. <button class="pl" data-u="${t.id}">Réactiver</button></small>`:''}</div><div class="st num"><button data-m="${t.id}" aria-label="Retirer ${t.nm}" ${n?'':'disabled'}>−</button><span>${n}${t.unk?'':'/'+t.mx}</span><button data-p="${t.id}" aria-label="Ajouter ${t.nm}" ${n>=t.mx?'disabled':''}>+</button></div></div>`}).join('')}
+ $('list').innerHTML=h||'<p style="margin-top:16px">Aucun talent à afficher.</p>'}
+function change(f){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();S=JSON.parse(JSON.stringify(S));f(S);save();render()}
+function undo(){if(hist.length){S=JSON.parse(hist.pop());save();render()}}
+function save(){S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,t=best(S.lv);
+ if(b.id==='add'&&t)change(s=>{s.lv[t.id]=(s.lv[t.id]||0)+1});
+ else if(b.id==='skip'&&t)change(s=>{s.no[t.id]=1});
+ else if(b.id==='back'||b.id==='undo')undo();
+ else if(b.id==='reset')change(s=>{s.lv={};s.no={}});
+ else if(d.s)change(s=>{s.st=d.s});
+ else if(d.u)change(s=>{delete s.no[d.u]});
+ else if(d.p)change(s=>{s.lv[d.p]=(s.lv[d.p]||0)+1;delete s.no[d.p]});
+ else if(d.m)change(s=>{s.lv[d.m]--;if(s.lv[d.m]<1)delete s.lv[d.m]});
+ if(d.p||d.m){const i=d.p||d.m;(document.querySelector(`[data-${d.p?'p':'m'}="${i}"]:not(:disabled)`)||document.querySelector(`.st [data-${d.p?'m':'p'}="${i}"]`))?.focus({preventScroll:true})}});
+$('q').addEventListener('input',list);
+$('mine').addEventListener('click',()=>{mine=!mine;$('mine').setAttribute('aria-pressed',mine);list()});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.h;if(k)e.target.open?seen.add(k):seen.delete(k)},true);
+$('lvl').addEventListener('input',e=>{const v=parseInt(e.target.value);if(v>0&&v<=400){S.xp=v;save();render()}});
+$('lvl').addEventListener('blur',render);
+render();
+const msg=t=>{$('msg').textContent=t};
+$('copy').addEventListener('click',async()=>{const c=btoa(JSON.stringify(S));$('code').value=c;try{await navigator.clipboard.writeText(c);msg('Code copié. Garde-le dans une note.')}catch(e){$('code').select();msg('Copie impossible : sélectionne le code ci-dessus et copie-le.')}});
+$('rest').addEventListener('click',()=>{let o;try{o=JSON.parse(atob($('code').value.trim()));if(!o||typeof o.lv!=='object'||!o.lv)throw 0}catch(e){return msg("Ce code n'est pas valide. Rien n'a été changé.")}
+ change(s=>Object.assign(s,clean(o)));msg('Progression restaurée. Le bouton Annuler permet de revenir en arrière.')});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}</script></body></html>
