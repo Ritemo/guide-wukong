@@ -1,14 +1,14 @@
 {
   "name": "Guide Wukong",
   "short_name": "Wukong",
-  "description": "Conseiller d'étincelles pour Black Myth: Wukong",
+  "description": "Étincelles, combat et boss pour Black Myth: Wukong",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#8f1518",
-  "theme_color": "#8f1518",
+  "background_color": "#1a0b0d",
+  "theme_color": "#1a0b0d",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

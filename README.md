@@ -1,21 +1,25 @@
 # Guide Wukong
 
-Conseiller d'étincelles pour *Black Myth: Wukong*, à installer comme une appli sur Android. Guide de fan, sans lien avec Game Science.
+Guide de poche pour *Black Myth: Wukong*, à installer comme une appli sur Android. Guide de fan, sans lien avec Game Science.
 
-- **Conseil** : où mettre la prochaine étincelle, pourquoi, et comment se servir du talent.
-- **Plan** : les huit étincelles suivantes, selon le besoin du moment et le niveau.
-- **Mes talents** : tout ce qui est appris, à ajuster avec + et −.
-- **Sauvegarde** : un code à copier pour changer de téléphone.
+- **Conseil** : où mettre la prochaine étincelle, pourquoi, et les suivantes selon le besoin du moment.
+- **Talents** : tout ce qui est appris, avec une fiche et un mode d'emploi pour chaque talent.
+- **Combat** : le rythme d'un combat, les mécaniques et les touches.
+- **Boss** : les boss du chapitre 1, leurs attaques, la tactique, et une case à cocher.
+- **Niveau** (bouton en haut de Conseil) : niveau du personnage, code de sauvegarde, remise à zéro.
 
 La progression reste enregistrée sur le téléphone, même hors connexion.
 
 ## Comment ça marche
 
 ```
-index.html      la page de l'appli (contenu et données)
+index.html      la page vide de l'appli
+style.css       les couleurs et la mise en forme
+donnees.js      tout le contenu : talents, modes d'emploi, boss, leçons
+appli.js        les pages, les fiches et le calcul du conseil
 manifest.json   nom, icônes et couleurs pour l'installation
 sw.js           fonctionnement hors ligne
-icons/          icônes de l'appli
+icons/ polices/ icônes et polices (licences libres incluses)
 ```
 
 Pas de robot, pas de base de données, aucun secret.
@@ -23,7 +27,7 @@ Pas de robot, pas de base de données, aucun secret.
 ## Mise en ligne (une seule fois)
 
 1. Sur github.com, compte **Ritemo** : **New**, nom `guide-wukong`, **Public**.
-2. **Add file > Upload files** : glisser tous les fichiers et le dossier `icons`, puis **Commit changes**.
+2. **Add file > Upload files** : glisser tous les fichiers et les dossiers `icons` et `polices`, puis **Commit changes**.
 3. **Settings > Pages** : *Source* **Deploy from a branch**, branche **main**, dossier **/ (root)**, **Save**.
 4. Après une à deux minutes : https://ritemo.github.io/guide-wukong/
 
@@ -31,6 +35,6 @@ Pas de robot, pas de base de données, aucun secret.
 
 Ouvrir l'adresse dans **Chrome**, menu **⋮**, puis **Installer l'application**.
 
-## Modifier un talent
+## Modifier le contenu
 
-Dans `index.html`, chaque talent est une ligne du tableau `T` (nom, coût, effet) et son mode d'emploi est dans `H`. Après chaque modification, augmenter le numéro de `CACHE` au début de `sw.js`, sinon les téléphones hors ligne gardent l'ancienne version.
+Tout est dans `donnees.js` : `T` (talents), `H` (modes d'emploi), `B` (boss), `L` (leçons). Après chaque modification, augmenter le numéro de `CACHE` au début de `sw.js`, sinon les téléphones gardent l'ancienne version.
